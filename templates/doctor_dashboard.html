@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Doctor Dashboard</h3>
+
+<h4>Your Appointments</h4>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for a in appointments %}
+<tr>
+    <td>{{ a.appointment_id }}</td>
+    <td>{{ a.patient_name }}</td>
+    <td>{{ a.appointment_date }}</td>
+    <td>
+        {% if a.status == 'Pending' %}
+            <span style="color:orange;">Pending</span>
+        {% elif a.status == 'Completed' %}
+            <span style="color:green;">Completed</span>
+        {% elif a.status == 'Cancelled' %}
+            <span style="color:red;">Cancelled</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if a.status == 'Pending' %}
+            <a href="/add_record/{{ a.appointment_id }}">
+                <button>Add Diagnosis</button>
+            </a>
+        {% elif a.status == 'Completed' %}
+            Completed
+        {% elif a.status == 'Cancelled' %}
+            Cancelled
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

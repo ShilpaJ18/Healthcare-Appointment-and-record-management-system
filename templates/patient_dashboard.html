@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>👤 Patient Dashboard</h3>
+<hr>
+
+<!-- ================= BOOK APPOINTMENT ================= -->
+<h4>📅 Book Appointment</h4>
+
+<form method="POST" action="/book">
+
+    <label><b>Select Doctor:</b></label><br>
+    <select name="doctor_id" required>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.doctor_id }}">
+            👨‍⚕️ Dr. {{ doctor.name }} |
+            🩺 {{ doctor.specialization }} |
+            📅 {{ doctor.work_days }} |
+            ⏰
+            {% set start = doctor.start_hour %}
+            {% set end = doctor.end_hour %}
+            {% set start_suffix = 'AM' if start < 12 else 'PM' %}
+            {% set end_suffix = 'AM' if end < 12 else 'PM' %}
+            {% set start_h = start if 1 <= start <= 12 else start-12 if start>12 else 12 %}
+            {% set end_h = end if 1 <= end <= 12 else end-12 if end>12 else 12 %}
+            {{ start_h }}:00 {{ start_suffix }} - {{ end_h }}:00 {{ end_suffix }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label><b>Select Date & Time:</b></label><br>
+    <input type="datetime-local" name="date" required>
+
+    <br><br>
+
+    <button type="submit" class="btn-book">Book Appointment</button>
+</form>
+
+<hr>
+
+<!-- ================= APPOINTMENTS ================= -->
+<h4>📋 Your Appointments</h4>
+
+<table class="styled-table">
+<tr>
+    <th>ID</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Doctor</th>
+    <th>Diagnosis</th>
+    <th>Prescription</th>
+    <th>Feedback</th>
+    <th>Cancel</th>
+</tr>
+
+{% for a in appointments %}
+<tr>
+    <td>{{ a.appointment_id }}</td>
+    <td>{{ a.appointment_date }}</td>
+
+    <td>
+        {% if a.status == 'Cancelled' %}
+            <span class="status-cancel">Cancelled</span>
+        {% elif a.status == 'Completed' %}
+            <span class="status-complete">Completed</span>
+        {% else %}
+            <span class="status-pending">Pending</span>
+        {% endif %}
+    </td>
+
+    <td>{{ a.doctor_name }}</td>
+
+    <td>
+        {% if a.diagnosis %}
+            {{ a.diagnosis }}
+        {% else %}
+            Not Available
+        {% endif %}
+    </td>
+
+    <td>
+        {% if a.status == 'Completed' %}
+            <a href="/download_prescription/{{ a.appointment_id }}" class="btn-link">
+                Download PDF
+            </a>
+        {% else %}
+            Not Ready
+        {% endif %}
+    </td>
+
+    <!-- ✅ FIXED FEEDBACK COLUMN -->
+    <td>
+        {% if a.status == 'Completed' %}
+
+            {% if a.feedback_given %}
+                <span style="color: green; font-weight: bold;">
+                    Feedback Submitted ✅
+                </span>
+            {% else %}
+                <a href="/give_feedback/{{ a.appointment_id }}" class="btn-link">
+                    Give Feedback
+                </a>
+            {% endif %}
+
+        {% else %}
+            Not Available
+        {% endif %}
+    </td>
+
+    <td>
+        {% if a.status == 'Pending' %}
+            <a href="/cancel/{{ a.appointment_id }}" 
+               onclick="return confirm('Are you sure you want to cancel this appointment?');">
+               <button class="btn-cancel">Cancel</button>
+            </a>
+
+        {% elif a.status == 'Cancelled' %}
+            <span class="status-cancel">Cancelled</span>
+
+        {% else %}
+            Not Allowed
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

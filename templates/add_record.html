@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Add Diagnosis & Treatment</h3>
+
+<form method="POST">
+
+    <label>Diagnosis:</label><br>
+    <textarea name="diagnosis" rows="4" required></textarea><br><br>
+
+    <label>Treatment:</label><br>
+    <textarea name="treatment" rows="4" required></textarea><br><br>
+
+    <label>Prescription:</label><br>
+    <textarea name="prescription" rows="4" required></textarea><br><br>
+
+    <button type="submit">Save & Complete</button>
+
+</form>
+
+{% endblock %}

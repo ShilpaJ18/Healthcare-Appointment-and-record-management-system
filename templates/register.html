@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Register</h3>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <label>Role:</label>
+    <select name="role" id="role" onchange="showFields()" required>
+        <option value="">Select Role</option>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <!-- Patient fields -->
+    <div id="patientFields" style="display:none;">
+        <input type="number" name="age" placeholder="Age">
+        <select name="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <input type="text" name="phone" placeholder="Phone">
+        <input type="text" name="address" placeholder="Address">
+    </div>
+
+    <!-- Doctor fields -->
+    <div id="doctorFields" style="display:none;">
+        <input type="text" name="specialization" placeholder="Specialization">
+        <input type="number" name="experience" placeholder="Experience (Years)">
+        <input type="number" step="0.01" name="consultation_fee" placeholder="Consultation Fee">
+        
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+<script>
+function showFields() {
+    var role = document.getElementById('role').value;
+    document.getElementById('patientFields').style.display = (role=='patient') ? 'block' : 'none';
+    document.getElementById('doctorFields').style.display = (role=='doctor') ? 'block' : 'none';
+}
+</script>
+
+{% endblock %}

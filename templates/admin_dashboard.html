@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<h3>All Users</h3>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+</tr>
+{% for user in users %}
+<tr>
+    <td>{{ user.user_id }}</td>
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.role }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Doctors</h3>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Specialization</th>
+    <th>Experience</th>
+    <th>Fee</th>
+</tr>
+{% for doctor in doctors %}
+<tr>
+    <td>{{ doctor.user_id }}</td>
+    <td>{{ doctor.name }}</td>
+    <td>{{ doctor.specialization }}</td>
+    <td>{{ doctor.experience }}</td>
+    <td>{{ doctor.consultation_fee }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Patients</h3>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Phone</th>
+</tr>
+{% for patient in patients %}
+<tr>
+    <td>{{ patient.user_id }}</td>
+    <td>{{ patient.name }}</td>
+    <td>{{ patient.age }}</td>
+    <td>{{ patient.gender }}</td>
+    <td>{{ patient.phone }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Appointments</h3>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Status</th>
+</tr>
+{% for a in appointments %}
+<tr>
+    <td>{{ a.appointment_id }}</td>
+    <td>{{ a.patient_name }}</td>
+    <td>{{ a.doctor_name }}</td>
+    <td>{{ a.appointment_date }}</td>
+    <td>{{ a.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Billing</h3>
+<table>
+<tr>
+    <th>Bill ID</th>
+    <th>Appointment ID</th>
+    <th>Amount</th>
+    <th>Status</th>
+</tr>
+{% for b in billing %}
+<tr>
+    <td>{{ b.bill_id }}</td>
+    <td>{{ b.appointment_id }}</td>
+    <td>{{ b.amount }}</td>
+    <td>{{ b.payment_status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Feedback</h3>
+
+<p>Total Feedback: {{ feedback|length }}</p>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Rating</th>
+    <th>Comment</th>
+</tr>
+{% for f in feedback %}
+<tr>
+    <td>{{ f.feedback_id }}</td>
+    <td>{{ f.patient_name }}</td>
+    <td>{{ f.doctor_name }}</td>
+    <td>{{ f.rating }}</td>
+    <td>{{ f.comment }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
